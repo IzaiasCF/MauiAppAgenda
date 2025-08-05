@@ -1,105 +1,116 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="MauiAppAgenda.Views.AgendarEvento"
-             NavigationPage.HasNavigationBar="False">
+<ContentPage
+    x:Class="MauiAppAgenda.Views.AgendarEvento"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    NavigationPage.HasNavigationBar="False">
 
     <ContentPage.Background>
         <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
-            <GradientStop Color="Purple" Offset="0.3" />
-            <GradientStop Color="Blue" Offset="1.1" />
+            <GradientStop Offset="0.3" Color="Purple" />
+            <GradientStop Offset="1.1" Color="Blue" />
         </LinearGradientBrush>
     </ContentPage.Background>
 
-    <VerticalStackLayout VerticalOptions="CenterAndExpand"
-                         Padding="10">
+    <VerticalStackLayout Padding="10" VerticalOptions="CenterAndExpand">
 
-        <Label 
-            Text="Insira o evento"
+        <Label
             FontFamily="Montserrat"
             FontSize="Medium"
+            HorizontalOptions="Center"
+            Text="Insira o evento"
             TextColor="NavajoWhite"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
+            VerticalOptions="Center" />
 
-        <Frame Padding="10" Margin="10"
-               BackgroundColor="PapayaWhip">
+        <Frame
+            Margin="10"
+            Padding="10"
+            BackgroundColor="PapayaWhip">
             <VerticalStackLayout>
-                <Grid RowDefinitions="Auto, Auto"
-                      ColumnDefinitions="*, *, 2*">
+                <Grid ColumnDefinitions="*, *, 2*" RowDefinitions="Auto, Auto">
 
-                    <Label Grid.Row="0" Grid.Column="0"
-                           Text="Pessoas:" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Text="Pessoas:" />
 
-                    <Label Grid.Row="0" Grid.Column="1"
-                           TextColor="{StaticResource Primary}"
-                           Text="{Binding Value}"
-                           BindingContext="{x:Reference stp_pessoas}"/>
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        BindingContext="{x:Reference stp_pessoas}"
+                        Text="{Binding Value}"
+                        TextColor="{StaticResource Primary}" />
 
-                    <Stepper Grid.Row="0" Grid.Column="2"
-                             x:Name="stp_pessoas"
-                             Minimum="0"
-                             Maximum="100"
-                             Increment="1" />
+                    <Stepper
+                        x:Name="stp_pessoas"
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        Increment="1"
+                        Maximum="100"
+                        Minimum="0" />
                 </Grid>
 
-                <Frame Padding="10" Margin="10">
+                <Frame Margin="10" Padding="10">
                     <VerticalStackLayout>
 
-                        <Label Text="Escolha o Evento"
-                               TextTransform="Uppercase"
-                               FontSize="Subtitle"
-                               TextColor="{StaticResource Primary}"/>
+                        <Label
+                            FontSize="Subtitle"
+                            Text="Escolha o Evento"
+                            TextColor="{StaticResource Primary}"
+                            TextTransform="Uppercase" />
 
-                        <Picker x:Name="pck_evento"
-                                Title="Selecione o evento"
-                                ItemDisplayBinding="{Binding NomeEvento}"/>
+                        <Picker
+                            x:Name="pck_evento"
+                            Title="Selecione o evento"
+                            ItemDisplayBinding="{Binding NomeEvento}" />
                     </VerticalStackLayout>
                 </Frame>
 
-                <Frame Padding="10" Margin="10">
+                <Frame Margin="10" Padding="10">
                     <VerticalStackLayout>
 
-                        <Label Text="Local do Evento"
-                               TextTransform="Uppercase"
-                               FontSize="Subtitle"
-                               TextColor="{StaticResource Primary}"/>
+                        <Label
+                            FontSize="Subtitle"
+                            Text="Local do Evento"
+                            TextColor="{StaticResource Primary}"
+                            TextTransform="Uppercase" />
                         <Entry x:Name="txt_local" />
 
                     </VerticalStackLayout>
                 </Frame>
 
-                <Frame Padding="10"
-                       Margin="10">
+                <Frame Margin="10" Padding="10">
                     <VerticalStackLayout Spacing="10">
 
-                        <Label Text="Período do Evento"
-                               TextTransform="Uppercase"
-                               FontSize="Subtitle"
-                               TextColor="{StaticResource Primary}"/>
+                        <Label
+                            FontSize="Subtitle"
+                            Text="Período do Evento"
+                            TextColor="{StaticResource Primary}"
+                            TextTransform="Uppercase" />
 
                         <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
                             <Label Text="Início:" />
-                            <DatePicker x:Name="dtpck_inicio"
-                                        DateSelected="dtpck_inicio_DateSelected"
-                                        Format="dd/MM/yyyy" />
+                            <DatePicker
+                                x:Name="dtpck_inicio"
+                                DateSelected="dtpck_inicio_DateSelected"
+                                Format="dd/MM/yyyy" />
                         </HorizontalStackLayout>
 
                         <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
                             <Label Text="Término:" />
-                            <DatePicker x:Name="dtpck_termino"
-                                        Format="dd/MM/yyyy" />
+                            <DatePicker x:Name="dtpck_termino" Format="dd/MM/yyyy" />
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
                 </Frame>
 
-                <Button Text="Avançar" 
-                        HorizontalOptions="Center"
-                        Clicked="Button_Clicked_1" />
+                <Button
+                    Clicked="Button_Clicked_1"
+                    HorizontalOptions="Center"
+                    Text="Avançar" />
 
             </VerticalStackLayout>
         </Frame>
-        
+
     </VerticalStackLayout>
-    
+
 </ContentPage>
