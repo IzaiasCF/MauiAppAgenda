@@ -24,7 +24,7 @@
 
         <Frame
             Margin="10"
-            Padding="10"
+            Padding="11"
             BackgroundColor="PapayaWhip">
             <VerticalStackLayout>
                 <Grid ColumnDefinitions="*, *, 2*" RowDefinitions="Auto, Auto">
